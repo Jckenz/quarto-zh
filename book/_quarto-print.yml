@@ -1,0 +1,12 @@
+# 打印档 profile：`quarto render` 只出 html 站；
+# `quarto render --profile print` 出 html + zh-typst + zh-docx 合并本；
+# `quarto render --profile print --to zh-docx` 只出 Word。
+
+book:
+  output-file: book-zh   # 改成书名拼音/英文名，即 _output/<名>.pdf/.docx
+
+format:
+  zh-typst:
+    toc: true            # 打印档生成目录（网页档目录在侧栏）
+  zh-docx:
+    toc: true

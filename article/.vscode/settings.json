@@ -1,0 +1,6 @@
+{
+  // typst-show.typ 是 Pandoc 模板（含 $if(...)$ 占位符），不是合法 typst，按纯文本打开以免误报
+  "files.associations": {
+    "**/typst-show.typ": "plaintext"
+  }
+}

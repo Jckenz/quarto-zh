@@ -1,0 +1,40 @@
+/* 中文排版覆盖（cosmo 主题之上）：正文首行缩进 2 字符，标题黑色。
+   依据见根目录 格式规范.md */
+
+/* 正文段落首行缩进 2 字符 */
+p {
+  text-indent: 2em;
+}
+
+/* 不缩进的场景：列表、表格单元格、图题表题、callout、引用块、代码块容器 */
+li p,
+td p,
+th p,
+caption p,
+figcaption p,
+figure p,
+.callout p,
+blockquote p,
+div.caption p,
+#refs p {
+  text-indent: 0;
+}
+
+/* 参考文献悬挂缩进 2 字符 */
+#refs .csl-entry {
+  padding-left: 2em;
+  text-indent: -2em;
+}
+
+/* 标题黑色（覆盖主题可能的彩色标题） */
+h1, h2, h3, h4, h5, h6,
+h1 a, h2 a, h3 a, h4 a {
+  color: inherit;
+}
+
+/* 文章大标题块居中（中文文书习惯） */
+#title-block-header .quarto-title .title,
+#title-block-header .quarto-title .subtitle,
+#title-block-header .quarto-title-meta {
+  text-align: center;
+}

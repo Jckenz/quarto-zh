@@ -1,0 +1,43 @@
+# 子项目配置模板。tools/new_project.py 会把它复制为 <项目>/_quarto.yml，
+# 并把 _extensions/zh 一并复制进项目，使项目自包含。
+# 产物默认落在项目内的 _output/。改母版后运行上级 tools/sync_templates.py。
+
+project:
+  type: default
+  output-dir: _output
+  render:
+    - "**/*.qmd"
+    - "**/*.md"
+    - "!AGENTS.md"        # 说明文件，不渲染
+    - "!**/AGENTS.md"
+    - "!README.md"
+
+# 格式默认值由格式扩展 _extensions/zh/_extension.yml 提供（随母版同步，
+# 不要在子项目里改它）。这里只列项目启用的格式；任意键都可在此覆盖，
+# 例如 zh-docx: {toc: true}。覆盖优先级：扩展 < 本文件 < 文档 YAML。
+format:
+  zh-typst: default
+  zh-docx: default
+  zh-html: default
+  # 注意：不要把 zh-revealjs 加进这里 —— 项目级 format 列表会让每个文档
+  # 都渲染幻灯片，与 html 输出撞名（index.html）。演示文稿用独立的
+  # slides.qmd，文档级 YAML 写 format: zh-revealjs（见本目录 slides.qmd）。
+
+# 常用覆盖（按需取消注释）：
+#   英文排版：format.zh-docx.reference-doc: _extensions/zh/reference-en.docx
+#            format.zh-typst.template-partials:
+#              [_extensions/zh/typst-show.typ, _extensions/zh/typst-template-en.typ]
+#   著者-年份引用（GB/T 7714 author-date）：csl 要按格式分别覆盖——
+#   顶层的 csl 键对 zh-typst 无效（Windows bug：扩展内路径被拼成反斜杠），
+#   zh-typst 用 header-includes 指定（"/_extensions/..." 为项目根绝对路径）。
+# format:
+#   zh-typst: default
+#   zh-docx:
+#     csl: _extensions/zh/chinese-gb7714-2025-author-date.csl
+#   zh-html:
+#     csl: _extensions/zh/chinese-gb7714-2025-author-date.csl
+#   zh-typst:
+#     header-includes: |
+#       #set bibliography(style: "/_extensions/zh/chinese-gb7714-2025-author-date.csl")
+#   仍要求 GB/T 7714—2015 的学校：把上面文件名里的 2025 换成 2015 即可
+#   （chinese-gb7714-2015-numeric.csl / -author-date.csl 均保留在扩展内）。

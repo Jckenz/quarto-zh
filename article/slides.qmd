@@ -1,0 +1,77 @@
+---
+title: "演示文稿示例"
+subtitle: "zh-revealjs 学术主题演示"
+author:
+  - name: 曾辉
+    affiliation: 示例单位
+date: today
+# 文档级 format 覆盖项目级 format 列表：本文件只渲染 zh-revealjs，
+# 输出 _output/slides.html（扩展已配 embed-resources 单文件，拷走即可放映）。
+# 新建幻灯片请复制本文件改标题与内容；要 PDF 用浏览器打印（见 README）。
+bibliography: references.bib
+format:
+  zh-revealjs:
+    footer: "演示文稿示例 · 曾辉"
+    # logo: figures/logo.png
+---
+
+## 第一页
+
+- 支持 Markdown 列表
+- 支持 `代码` 与公式 $E=mc^2$
+
+# 第二部分
+
+章节过渡页：一级标题自动整页藏青。
+
+## 逐条出现
+
+::: {.incremental}
+- 逐条出现
+- 逐条出现
+:::
+
+## 两栏与图片
+
+::: {.columns}
+::: {.column width="50%"}
+左栏内容
+:::
+::: {.column width="50%"}
+
+![示意图](fig-demo.png){#fig-demo width=80%}
+
+:::
+:::
+
+## 表格与公式
+
+| 列 A | 列 B |
+|------|------|
+| 1    | 2    |
+
+: 示例表格 {#tbl-demo}
+
+$$
+\hat{\beta} = (X^{\top} X)^{-1} X^{\top} y
+$$ {#eq-ols}
+
+如 @tbl-demo、@fig-demo 与 @eq-ols 所示。
+
+## 代码与引用
+
+```python
+import numpy as np
+x = np.linspace(0, 1, 100)
+```
+
+文献引用示例 [@angrist2009]。
+
+## 参考文献 {.smaller}
+
+::: {#refs}
+:::
+
+## 谢谢
+
+问题与讨论

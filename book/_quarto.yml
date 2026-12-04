@@ -1,0 +1,58 @@
+# 书籍项目配置模板（tools/new_project.py --book）。
+# 格式默认值由 _extensions/zh/_extension.yml 提供（随母版同步，不要改它）；
+# 这里只写项目自有配置与项目级覆盖。
+
+project:
+  type: book
+  output-dir: _output
+  render:
+    - "**/*.qmd"
+    - "**/*.md"
+    - "!AGENTS.md"        # 说明文件，不渲染
+    - "!**/AGENTS.md"
+    - "!README.md"
+
+# 代码块执行结果冻结（无代码块时可删）：首次渲染后不再重复执行，
+# 只有代码或数据变化才重算；冻结结果存 _freeze/，应随项目提交。
+execute:
+  freeze: auto
+
+book:
+  title: "书名"
+  author: "作者"
+  date: today
+  page-navigation: true
+  reader-mode: true
+  chapters:
+    - index.qmd
+    - ch01.qmd
+    - references.qmd
+  # appendices:
+  #   - appendix-a.qmd
+  # 分部（part）写法：
+  #   - part: "部名"
+  #     chapters:
+  #       - ch01.qmd
+
+# 书的 html 覆盖（相对单篇文档的扩展默认值）：
+# - embed-resources: 书是多页站点，内嵌资源会让每页重复携带全部依赖，
+#   体积膨胀且无意义，关掉；
+# - toc-location: 书左侧已有章节导航侧栏，页内目录放右边，避免双栏冲突。
+format:
+  zh-html:
+    embed-resources: false
+    toc-location: right
+  # 注意：不要在项目 format 里加 zh-revealjs（见 _scaffold/slides.qmd 注释）。
+
+bibliography: references.bib
+reference-section-title: 参考文献
+
+# 常用覆盖（按需取消注释）：
+#   著者-年份引用（GB/T 7714—2025 author-date）：csl 要按格式分别覆盖——
+#   顶层的 csl 键对 zh-typst 无效（Windows bug：扩展内路径被拼成反斜杠），
+#   zh-typst 用 header-includes 指定（"/_extensions/..." 为项目根绝对路径）。
+# format:
+#   zh-html: {csl: _extensions/zh/chinese-gb7714-2025-author-date.csl}
+#   打印档另在 _quarto-print.yml 里为 zh-typst/zh-docx 做同样覆盖。
+#   仍要求 GB/T 7714—2015 的学校：文件名里 2025 换 2015
+#   （chinese-gb7714-2015-numeric.csl / -author-date.csl 均保留在扩展内）。

@@ -1,0 +1,113 @@
+// zh-slides.scss —— zh-revealjs 学术风格主题（白底藏青）
+//
+// 主色 $primary 只在此声明一次，其余颜色都由它派生。
+// 字体用系统自带无衬线（投影用），不加载网络字体——离线可放映。
+// 用户自定义：在项目 styles/ 下另建 .scss 覆盖变量/规则，
+// 文档 YAML 写 theme: [default, _extensions/zh/zh-slides.scss, styles/my.scss]
+
+/*-- scss:defaults --*/
+$primary: #1f3a68;
+$font-family-sans-serif: "Helvetica Neue", Arial, "Microsoft YaHei",
+  "PingFang SC", "Noto Sans CJK SC", sans-serif;
+
+/*-- scss:rules --*/
+
+.reveal {
+  font-family: $font-family-sans-serif;
+
+  .slides {
+    text-align: left;
+  }
+
+  // 内容页标题：藏青、左对齐、下方细线
+  .slide h2 {
+    color: $primary;
+    font-weight: 600;
+    border-bottom: 2px solid $primary;
+    padding-bottom: 0.15em;
+  }
+  .slide h3 {
+    color: $primary;
+  }
+
+  // 首页：藏青标题 + 顶部色条
+  #title-slide {
+    border-top: 8px solid $primary;
+
+    .title {
+      color: $primary;
+      font-weight: 700;
+      padding-top: 0.6em;   // 与顶部色条拉开间距（section 的 padding 会被 reveal 覆盖）
+    }
+    .subtitle {
+      color: mix($primary, white, 70%);
+    }
+    .quarto-title-author-name,
+    .quarto-title-affiliation,
+    .date {
+      color: #555;
+    }
+  }
+
+  // 一级标题页 = 章节过渡页：底色由 zh-slides.lua 通过
+  // data-background-color 铺满（reveal 自动加 has-dark-background），
+  // 这里只管文字：白色、居中、大标题
+  .slides section.has-dark-background {
+    color: white;
+    text-align: center;
+
+    h1 {
+      color: white;
+      font-weight: 700;
+    }
+  }
+
+  // 页脚小灰字（左下，Quarto footer: 提供文字）；页码右下（reveal 默认）
+  .footer {
+    color: #999;
+    font-size: 0.5em;
+  }
+
+  .slide-logo {
+    max-height: 2.2em;
+  }
+
+  // 列表圆点藏青
+  ul li::marker,
+  ol li::marker {
+    color: $primary;
+  }
+
+  // 三线表：顶/底 2px 藏青、表头线 1px、无竖线，字号缩小
+  table {
+    font-size: 0.72em;
+    border-top: 2px solid $primary;
+    border-bottom: 2px solid $primary;
+
+    th, td {
+      border: none;
+    }
+    thead th {
+      border-bottom: 1px solid $primary;
+    }
+    caption, .caption, figcaption {
+      font-size: 0.85em;
+      color: #555;
+    }
+  }
+
+  // 代码块浅底
+  pre {
+    background-color: #f6f6f6;
+    font-size: 0.7em;
+  }
+  pre code {
+    background-color: #f6f6f6;
+  }
+
+  // 参考文献页小字
+  .references,
+  div.csl-entry {
+    font-size: 0.6em;
+  }
+}

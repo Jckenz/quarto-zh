@@ -1,0 +1,72 @@
+title: 中文格式
+author: 曾辉
+version: 1.0.0
+quarto-required: ">=1.4.0"
+contributes:
+  formats:
+    common:
+      lang: zh-Hans
+      date-format: "YYYY-MM-DD"
+      number-sections: true
+      crossref:
+        fig-title: 图
+        tbl-title: 表
+        eq-title: 式
+        title-delim: "　"
+      # 注意：csl 不能放 common——typst 格式下 Quarto 把解析到 _extensions/
+      # 内的 csl 路径拼成反斜杠形式传给 typst（Windows bug），编译报
+      # "path must not contain a backslash"。docx/html/revealjs 走 pandoc
+      # citeproc，无此问题；typst 的文献样式用 header-includes 注入
+      # （"/..." 是 typst 项目根绝对路径语法，正斜杠不受该 bug 影响）。
+    typst:
+      papersize: a4
+      header-includes: |
+        #set bibliography(style: "/_extensions/zh/chinese-gb7714-2025-numeric.csl")
+      margin:
+        x: 2.5cm
+        y: 2.5cm
+      toc: false
+      template-partials:
+        - typst-show.typ
+        - typst-template.typ
+      filters:
+        - at: post-render
+          path: typst-fix.lua
+        - at: post-render
+          path: zh-caption.lua
+    docx:
+      reference-doc: reference-zh.docx
+      csl: chinese-gb7714-2025-numeric.csl
+      toc: false
+      filters:
+        - at: post-render
+          path: docx-fix.lua
+        - at: post-render
+          path: zh-caption.lua
+    html:
+      toc: true
+      toc-location: left
+      toc-depth: 3
+      embed-resources: true
+      theme: cosmo
+      css: html.css
+      csl: chinese-gb7714-2025-numeric.csl
+      filters:
+        - at: post-render
+          path: zh-caption.lua
+    revealjs:
+      number-sections: false
+      theme:
+        - default
+        - zh-slides.scss
+      transition: fade
+      transition-speed: fast
+      slide-number: c/t
+      center: false
+      embed-resources: true
+      csl: chinese-gb7714-2025-numeric.csl
+      filters:
+        - at: post-render
+          path: zh-slides.lua
+        - at: post-render
+          path: zh-caption.lua

@@ -1,0 +1,2 @@
+# 母版文件按字节原样存取（不做 CRLF 转换），保证 .quarto-sync.json 的 sha256 跨机器一致
+_extensions/** -text
