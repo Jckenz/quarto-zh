@@ -153,7 +153,11 @@
     it
   }
 
-  // 参考文献五号、单倍行距（悬挂缩进由 CSL 样式自带）
+  // 参考文献五号、单倍行距（悬挂缩进由 CSL 样式自带）。
+  // book 中关掉 typst 自动书目标题：references.qmd 的一级「参考文献」
+  // 章标题已是标题，否则同页出现两个；单篇文档没有章标题，保留自动标题
+  // （pandoc 在 typst 下不输出 reference-section-title 标题）。
+  set bibliography(title: none) if chapter-numbering
   show bibliography: it => {
     set text(size: bib-size)
     set par(first-line-indent: 0em, leading: dense-leading)

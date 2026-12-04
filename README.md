@@ -24,6 +24,10 @@ quarto use template <用户名>/quarto-zh/book@v1.0.0
 备选：在 GitHub 仓库页面 Download ZIP，解压后把 `article/` 或 `book/`
 整个目录当作项目目录使用（无需 quarto use，直接 `quarto render`）。
 
+说明：`quarto use template` 只复制模板正文文件（`_quarto.yml`、
+`_extensions/`、`index.qmd` 等），不会复制 `.gitignore`、`.vscode/` 等
+点开头文件——不影响渲染，需要版本管理时在项目目录自行 `git init`。
+
 ## 渲染
 
 ```bash

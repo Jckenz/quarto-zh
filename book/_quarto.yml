@@ -45,7 +45,8 @@ format:
   # 注意：不要在项目 format 里加 zh-revealjs（见 _scaffold/slides.qmd 注释）。
 
 bibliography: references.bib
-reference-section-title: 参考文献
+# 不设 reference-section-title：references.qmd 的一级标题就是该章标题，
+# 再设会让书目区多出一个重复标题。
 
 # 常用覆盖（按需取消注释）：
 #   著者-年份引用（GB/T 7714—2025 author-date）：csl 要按格式分别覆盖——

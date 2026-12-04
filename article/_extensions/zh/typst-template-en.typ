@@ -138,6 +138,9 @@
     it
   }
 
+  // In books the references chapter's own heading is the title — typst's
+  // auto bibliography title would duplicate it; single docs keep it.
+  set bibliography(title: none) if chapter-numbering
   show bibliography: it => {
     set text(size: bib-size)
     set par(leading: dense-leading)
