@@ -1,5 +1,5 @@
 # 书籍项目配置模板（tools/new_project.py --book）。
-# 格式默认值由 _extensions/zh/_extension.yml 提供（随母版同步，不要改它）；
+# 格式默认值由 _extensions/Jckenz/zh/_extension.yml 提供（随母版同步，不要改它）；
 # 这里只写项目自有配置与项目级覆盖。
 
 project:
@@ -48,12 +48,7 @@ bibliography: references.bib
 # 不设 reference-section-title：references.qmd 的一级标题就是该章标题，
 # 再设会让书目区多出一个重复标题。
 
-# 常用覆盖（按需取消注释）：
-#   著者-年份引用（GB/T 7714—2025 author-date）：csl 要按格式分别覆盖——
-#   顶层的 csl 键对 zh-typst 无效（Windows bug：扩展内路径被拼成反斜杠），
-#   zh-typst 用 header-includes 指定（"/_extensions/..." 为项目根绝对路径）。
-# format:
-#   zh-html: {csl: _extensions/zh/chinese-gb7714-2025-author-date.csl}
-#   打印档另在 _quarto-print.yml 里为 zh-typst/zh-docx 做同样覆盖。
-#   仍要求 GB/T 7714—2015 的学校：文件名里 2025 换 2015
-#   （chinese-gb7714-2015-numeric.csl / -author-date.csl 均保留在扩展内）。
+# 参考文献样式（顶层 zh-csl，对所有 zh-* 格式同时生效，打印档同享）：
+#   numeric(默认) / author-date / numeric-2015 / author-date-2015 /
+#   或项目内 .csl 相对路径。例如要著者-出版年制，去掉下面一行注释：
+# zh-csl: author-date

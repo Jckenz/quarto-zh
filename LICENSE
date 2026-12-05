@@ -22,7 +22,7 @@ SOFTWARE.
 
 ---
 
-Note: the CSL files under `*/_extensions/zh/` (chinese-gb7714-*.csl) are NOT
+Note: the CSL files under `*/_extensions/Jckenz/zh/` (chinese-gb7714-*.csl) are NOT
 covered by the MIT license. They come from the zotero-chinese CSL styles
 repository (authors: Zeping Lee et al.) and are licensed under
 CC BY-SA 3.0 <https://creativecommons.org/licenses/by-sa/3.0/>.

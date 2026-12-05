@@ -17,8 +17,8 @@ quarto use template Jckenz/quarto-zh/book      # Quarto book 书稿
 固定版本（推荐，避免上游更新带来的变化）：
 
 ```bash
-quarto use template Jckenz/quarto-zh/article@v1.0.0
-quarto use template Jckenz/quarto-zh/book@v1.0.0
+quarto use template Jckenz/quarto-zh/article@v1.0.1
+quarto use template Jckenz/quarto-zh/book@v1.0.1
 ```
 
 备选：在 GitHub 仓库页面 Download ZIP，解压后把 `article/` 或 `book/`
@@ -51,7 +51,7 @@ quarto preview                   # 实时预览
 
 ## 覆盖默认值
 
-格式默认值都在 `_extensions/zh/_extension.yml`；按
+格式默认值都在 `_extensions/Jckenz/zh/_extension.yml`；按
 「扩展默认值 < `_quarto.yml` < 文档 YAML」的优先级覆盖。
 例如项目级 `format: {zh-docx: {toc: true}}` 给所有 docx 开目录。
 
@@ -71,14 +71,12 @@ quarto preview                   # 实时预览
 
 ## 换模板 / 换引用格式
 
-- 英文排版：`format.zh-docx.reference-doc: _extensions/zh/reference-en.docx`；
-  `format.zh-typst.template-partials: [_extensions/zh/typst-show.typ, _extensions/zh/typst-template-en.typ]`
-- 著者-出版年制：docx/html 在对应 `format` 下加
-  `csl: _extensions/zh/chinese-gb7714-2025-author-date.csl`；
-  zh-typst 用 `header-includes: |`
-  `#set bibliography(style: "/_extensions/zh/chinese-gb7714-2025-author-date.csl")`
-- 仍要求 GB/T 7714—2015 的学校：上面文件名里的 `2025` 换成 `2015`
-  （两个 2015 版 CSL 保留在扩展内）。
+- 参考文献样式：顶层 YAML 键 `zh-csl` 一键切换，对所有格式同时生效——
+  `author-date`（著者-出版年）、`numeric-2015` / `author-date-2015`
+  （仍要求 GB/T 7714—2015 的学校用，文件保留在扩展内）、
+  或项目内 `.csl` 相对路径（如 `zh-csl: styles/my.csl`）。
+- 英文排版：`format.zh-docx.reference-doc: _extensions/Jckenz/zh/reference-en.docx`；
+  `format.zh-typst.template-partials: [_extensions/Jckenz/zh/typst-show.typ, _extensions/Jckenz/zh/typst-template-en.typ]`
 
 ## 已知问题
 
@@ -91,6 +89,13 @@ quarto preview                   # 实时预览
 
 ## 许可
 
-代码与模板文件 MIT（见 LICENSE）；`_extensions/zh/` 内 4 个 GB/T 7714 CSL
-文件来自 zotero-chinese 样式库（作者 Zeping Lee 等），按 CC BY-SA 3.0 许可，
-署名信息保留在文件头部。
+代码与模板文件 MIT（见 LICENSE）；`_extensions/Jckenz/zh/` 内 4 个
+GB/T 7714 CSL 文件来自 zotero-chinese 样式库（作者 Zeping Lee 等），
+按 CC BY-SA 3.0 许可，署名信息保留在文件头部。
+
+## 更新记录
+
+- **v1.0.1**：修复从 GitHub 安装后 PDF 渲染报 "file not found"
+  （参考文献样式路径写死 `_extensions/zh`，未适配 `<org>` 子层）；
+  新增顶层键 `zh-csl` 一键切换参考文献样式。
+- **v1.0.0**：首次发布。

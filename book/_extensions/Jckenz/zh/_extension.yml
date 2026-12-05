@@ -13,15 +13,17 @@ contributes:
         tbl-title: 表
         eq-title: 式
         title-delim: "　"
-      # 注意：csl 不能放 common——typst 格式下 Quarto 把解析到 _extensions/
-      # 内的 csl 路径拼成反斜杠形式传给 typst（Windows bug），编译报
-      # "path must not contain a backslash"。docx/html/revealjs 走 pandoc
-      # citeproc，无此问题；typst 的文献样式用 header-includes 注入
-      # （"/..." 是 typst 项目根绝对路径语法，正斜杠不受该 bug 影响）。
+      # 参考文献样式由 zh-csl.lua 统一处理（默认 GB/T 7714—2025 顺序编码，
+      # 项目/文档顶层 YAML 写 zh-csl: author-date 等切换，见 README）。
+      # 注意：csl 键不放这里——typst 格式下 Quarto 会把解析到 _extensions/
+      # 内的 csl 路径拼成反斜杠传给 typst（Windows bug），编译报
+      # "path must not contain a backslash"；zh-csl.lua 会为 typst 生成
+      # 正斜杠的项目根绝对路径，并为其他格式写回 meta.csl。
+      filters:
+        # meta 层处理（参考文献样式），必须在 pre-render 阶段
+        - path: zh-csl.lua
     typst:
       papersize: a4
-      header-includes: |
-        #set bibliography(style: "/_extensions/zh/chinese-gb7714-2025-numeric.csl")
       margin:
         x: 2.5cm
         y: 2.5cm
@@ -36,7 +38,6 @@ contributes:
           path: zh-caption.lua
     docx:
       reference-doc: reference-zh.docx
-      csl: chinese-gb7714-2025-numeric.csl
       toc: false
       filters:
         - at: post-render
@@ -50,7 +51,6 @@ contributes:
       embed-resources: true
       theme: cosmo
       css: html.css
-      csl: chinese-gb7714-2025-numeric.csl
       filters:
         - at: post-render
           path: zh-caption.lua
@@ -64,7 +64,6 @@ contributes:
       slide-number: c/t
       center: false
       embed-resources: true
-      csl: chinese-gb7714-2025-numeric.csl
       filters:
         - at: post-render
           path: zh-slides.lua
