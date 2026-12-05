@@ -10,15 +10,15 @@ GB/T 7714—2025 参考文献、公式引用「式（1）」。
 需要 Quarto ≥ 1.4。两条命令各装一种模板（在项目目录外执行，会创建新项目目录）：
 
 ```bash
-quarto use template <用户名>/quarto-zh/article   # 单篇文档（论文/讲义/报告）
-quarto use template <用户名>/quarto-zh/book      # Quarto book 书稿
+quarto use template Jckenz/quarto-zh/article   # 单篇文档（论文/讲义/报告）
+quarto use template Jckenz/quarto-zh/book      # Quarto book 书稿
 ```
 
 固定版本（推荐，避免上游更新带来的变化）：
 
 ```bash
-quarto use template <用户名>/quarto-zh/article@v1.0.0
-quarto use template <用户名>/quarto-zh/book@v1.0.0
+quarto use template Jckenz/quarto-zh/article@v1.0.0
+quarto use template Jckenz/quarto-zh/book@v1.0.0
 ```
 
 备选：在 GitHub 仓库页面 Download ZIP，解压后把 `article/` 或 `book/`
