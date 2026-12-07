@@ -8,6 +8,9 @@
 --   2. 公式引用（docx/html）：正文 `@eq-x` 渲染为「式 N」，改为全角括号
 --      「式（N）」；book 中带章号时 Quarto 生成「式 2.1」→「式（2.1）」；
 --      `[-@eq-x]` 抑制前缀时只出「（N）」。
+--      book 的 html 中本过滤器看到的还是未解析文本「式 eq-标签」
+--      （编号由 Quarto 事后再回填）：把文本改写成「式（eq-标签）」，
+--      Quarto 回填编号后即得「式（2.1）/式（B.1）」。
 --      图/表引用不动。typst 输出由 typst-template.typ 的 show ref 规则
 --      处理（此时 AST 中的 ref 还未展开为文本，本过滤器跳过）。
 --
@@ -34,9 +37,25 @@ end
 --    [-@eq-x] 抑制前缀时文本只有编号 -> 只出「（N）」
 local function Link(link)
   if IS_TYPST then return nil end
-  if not link.target:match("^#eq%-") then return nil end
+  -- book 中跨章引用目标是 "ch01.html#eq-x" 这类，统一按含 #eq- 判定
+  if not link.target:match("#eq%-") then return nil end
   local txt = pandoc.utils.stringify(link.content)
   local text
+  -- book 的 html：编号尚未解析，链接内容是 [Str 式][Space][Span 标签]，
+  -- 编号由 Quarto 事后回填进 Span。保留 Span、只在外侧补全角括号，
+  -- 回填后即得「式（2.1）/式（B.1）」；[-@eq-x] 抑制前缀时内容只有 Span。
+  if #link.content >= 1 and link.content[#link.content].t == "Span"
+      and link.content[#link.content].identifier == "" then
+    local last = pandoc.utils.stringify({ link.content[#link.content] })
+    if last:match("^%a+%-[%w%-_]+$") then
+      local has_shi = pandoc.utils.stringify(link.content):match("^[%s\u{a0}]*式")
+      local inner = { link.content[#link.content] }
+      link.content = has_shi
+        and pandoc.Inlines({ pandoc.Str("式（"), inner[1], pandoc.Str("）") })
+        or  pandoc.Inlines({ pandoc.Str("（"), inner[1], pandoc.Str("）") })
+      return link
+    end
+  end
   local num = txt:match("式[%s\u{a0}]*([%u%d%.]+)%s*$")
   if num then
     text = "式（" .. num .. "）"

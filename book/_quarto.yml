@@ -47,6 +47,9 @@ format:
 bibliography: references.bib
 # 不设 reference-section-title：references.qmd 的一级标题就是该章标题，
 # 再设会让书目区多出一个重复标题。
+# book 的网页版参考文献页由 Quarto 按项目级 csl 统一生成，zh-csl.lua 管不到；
+# 用 zh-csl: 切换样式时，这里的 csl: 也要改成同一个样式。
+csl: _extensions/zh/chinese-gb7714-2025-numeric.csl
 
 # 参考文献样式（顶层 zh-csl，对所有 zh-* 格式同时生效，打印档同享）：
 #   numeric(默认) / author-date / numeric-2015 / author-date-2015 /
