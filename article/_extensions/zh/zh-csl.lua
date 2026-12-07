@@ -17,8 +17,8 @@
 --   typst 追加 `#set bibliography(style: "/<项目相对路径>")` 到
 --     header-includes（root-absolute 正斜杠形式，绕开 Quarto 把
 --     meta.csl 拼成反斜杠导致 "path must not contain a backslash" 的
---     Windows bug——因此用户自配的 meta.csl 在 typst 下也走同一条路径，
---     随后清掉 meta.csl 防止 Quarto 再拼一次）。
+--     Windows bug），并把 meta.csl 写为正斜杠绝对路径——citeproc 需要它
+--     （正斜杠路径 Quarto 写进 .typ 也不会触发反斜杠 bug）。
 
 local IS_TYPST = FORMAT:match("typst") ~= nil
 
@@ -94,7 +94,11 @@ local function Pandoc(doc)
   if IS_TYPST then
     append_header_include(meta, "typst",
       '#set bibliography(style: "' .. typst_rooted(csl) .. '")')
-    meta.csl = nil -- 防止 Quarto 把它按 Windows 反斜杠路径写进 .typ
+    -- meta.csl 保留给 citeproc；统一为正斜杠绝对路径，避免 Quarto 写
+    -- 进 .typ 时触发 Windows "path must not contain a backslash" bug
+    local abs = pandoc.path.is_absolute(csl) and csl
+      or pandoc.path.join({ project_root(), csl })
+    meta.csl = abs:gsub("\\", "/")
   else
     meta.csl = csl
   end

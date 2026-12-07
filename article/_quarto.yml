@@ -1,5 +1,5 @@
 # 子项目配置模板。tools/new_project.py 会把它复制为 <项目>/_quarto.yml，
-# 并把 _extensions/Jckenz/zh 一并复制进项目，使项目自包含。
+# 并把 _extensions/zh 一并复制进项目，使项目自包含。
 # 产物默认落在项目内的 _output/。改母版后运行上级 tools/sync_templates.py。
 
 project:
@@ -12,7 +12,7 @@ project:
     - "!**/AGENTS.md"
     - "!README.md"
 
-# 格式默认值由格式扩展 _extensions/Jckenz/zh/_extension.yml 提供（随母版同步，
+# 格式默认值由格式扩展 _extensions/zh/_extension.yml 提供（随母版同步，
 # 不要在子项目里改它）。这里只列项目启用的格式；任意键都可在此覆盖，
 # 例如 zh-docx: {toc: true}。覆盖优先级：扩展 < 本文件 < 文档 YAML。
 format:
@@ -31,6 +31,6 @@ format:
 # 自定义 CSL：zh-csl: styles/my.csl。
 
 # 其他常用覆盖（按需取消注释）：
-#   英文排版：format.zh-docx.reference-doc: _extensions/Jckenz/zh/reference-en.docx
+#   英文排版：format.zh-docx.reference-doc: _extensions/zh/reference-en.docx
 #            format.zh-typst.template-partials:
-#              [_extensions/Jckenz/zh/typst-show.typ, _extensions/Jckenz/zh/typst-template-en.typ]
+#              [_extensions/zh/typst-show.typ, _extensions/zh/typst-template-en.typ]

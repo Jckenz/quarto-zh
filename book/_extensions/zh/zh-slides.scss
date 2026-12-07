@@ -105,9 +105,8 @@ $font-family-sans-serif: "Helvetica Neue", Arial, "Microsoft YaHei",
     background-color: #f6f6f6;
   }
 
-  // 参考文献页小字
-  .references,
-  div.csl-entry {
+  // 参考文献页小字（只缩一次；csl-entry 在 .references 内，不能叠加）
+  .references {
     font-size: 0.6em;
   }
 }

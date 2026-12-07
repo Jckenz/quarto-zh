@@ -1,5 +1,5 @@
 # 书籍项目配置模板（tools/new_project.py --book）。
-# 格式默认值由 _extensions/Jckenz/zh/_extension.yml 提供（随母版同步，不要改它）；
+# 格式默认值由 _extensions/zh/_extension.yml 提供（随母版同步，不要改它）；
 # 这里只写项目自有配置与项目级覆盖。
 
 project:

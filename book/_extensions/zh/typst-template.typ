@@ -32,8 +32,8 @@
   table-size: 10.5pt,             // 五号
   bib-size: 10.5pt,               // 五号
   footnote-size: 9pt,             // 小五
-  body-leading: 1em,              // 正文行距（≈1.5 倍）
-  dense-leading: 0.65em,          // 题注/表格/文献单倍行距
+  body-leading: 1.27em,           // 正文行距：12pt 时基线间距 ≈23.4pt，与 Word 1.5 倍一致
+  dense-leading: 0.58em,          // 题注/表格/文献行距：10.5pt 时基线间距 ≈13.3pt，与 Word 单倍一致
   heading-family: ("Times New Roman", "SimHei"),
   heading-weight: "bold",         // 以下为 brand 兼容参数，模板内固定处理
   heading-style: "normal",
@@ -52,7 +52,8 @@
   set page(
     paper: paper,
     margin: margin,
-    numbering: "1",
+    // 页脚页码：五号居中（与 Word 版一致）
+    footer: align(center, text(size: 10.5pt, context counter(page).display("1"))),
   )
   set text(lang: lang,
            region: region,
@@ -153,14 +154,21 @@
     it
   }
 
-  // 参考文献五号、单倍行距（悬挂缩进由 CSL 样式自带）。
-  // book 中关掉 typst 自动书目标题：references.qmd 的一级「参考文献」
-  // 章标题已是标题，否则同页出现两个；单篇文档没有章标题，保留自动标题
-  // （pandoc 在 typst 下不输出 reference-section-title 标题）。
+  // 参考文献五号、单倍行距、悬挂缩进。
+  // zh-typst 走 citeproc：pandoc 把条目排在 <refs> 标签的 block 里，
+  // 标题由 reference-section-title（单篇）或 references.qmd 的一级
+  // 「参考文献」章标题（book）提供，不会重复。
+  // 下方 typst bibliography 的两条规则只在 citeproc 关闭时才有对象。
   set bibliography(title: none) if chapter-numbering
   show bibliography: it => {
     set text(size: bib-size)
     set par(first-line-indent: 0em, leading: dense-leading)
+    it
+  }
+  show <refs>: it => {
+    set text(size: bib-size)
+    set par(first-line-indent: 0em, leading: dense-leading,
+            spacing: dense-leading, hanging-indent: 2em)
     it
   }
 

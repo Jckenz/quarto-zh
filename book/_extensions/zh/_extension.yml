@@ -1,6 +1,6 @@
 title: 中文格式
 author: 曾辉
-version: 1.0.0
+version: 1.1.0
 quarto-required: ">=1.4.0"
 contributes:
   formats:
@@ -23,6 +23,9 @@ contributes:
         # meta 层处理（参考文献样式），必须在 pre-render 阶段
         - path: zh-csl.lua
     typst:
+      # 用 pandoc citeproc 排参考文献：Typst 自带文献系统会把页码
+      # 「35--44, 94」排成「35-4494」、缺键导致编译失败、带页码引用丢页码
+      citeproc: true
       papersize: a4
       margin:
         x: 2.5cm
