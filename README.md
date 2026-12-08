@@ -17,8 +17,8 @@ quarto use template Jckenz/quarto-zh/book      # Quarto book 书稿
 固定版本（推荐，避免上游更新带来的变化）：
 
 ```bash
-quarto use template Jckenz/quarto-zh/article@v1.1.0
-quarto use template Jckenz/quarto-zh/book@v1.1.0
+quarto use template Jckenz/quarto-zh/article@v1.2.0
+quarto use template Jckenz/quarto-zh/book@v1.2.0
 ```
 
 备选：在 GitHub 仓库页面 Download ZIP，解压后把 `article/` 或 `book/`
@@ -95,6 +95,9 @@ GB/T 7714 CSL 文件来自 zotero-chinese 样式库（作者 Zeping Lee 等）�
 
 ## 更新记录
 
+- **v1.2.0**：扩展 1.2.0。章节引用写作「第 N 章」「第 N.1 节」；book 打印版每章另起页
+  （GB/T 7713.1—2025 5.3.1）；附录标签改为「附录」（book 的 `_quarto.yml` 增加
+  `language: _extensions/zh/zh-language.yml`）；book 脚手架补示例图。
 - **v1.1.0**：扩展同步母版 1.1.0（Word 页码、并排子图、PDF 参考文献改用 citeproc 等）；
   扩展目录改为 `_extensions/zh/`（与随书说明一致）。
 - **v1.0.1**：修复从 GitHub 安装后 PDF 渲染报 "file not found"

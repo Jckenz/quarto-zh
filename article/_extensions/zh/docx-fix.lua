@@ -294,7 +294,27 @@ local function Table(tbl)
   return tbl
 end
 
+-- 书籍（crossref.chapters）里每个一级标题另起一页（GB/T 7713.1—2025
+-- 5.3.1）；单篇文章不受影响
+local function chapter_breaks(doc)
+  local cr = doc.meta["crossref"]
+  local is_book = cr ~= nil
+    and pandoc.utils.stringify(cr["chapters"] or "") == "true"
+  if not is_book then return end
+  local out = pandoc.Blocks({})
+  for _, blk in ipairs(doc.blocks) do
+    if blk.t == "Header" and blk.level == 1 then
+      out:insert(pandoc.RawBlock(
+        "openxml", '<w:p><w:r><w:br w:type="page"/></w:r></w:p>'))
+    end
+    out:insert(blk)
+  end
+  doc.blocks = out
+  return doc
+end
+
 return {
+  { Pandoc = chapter_breaks },
   { Table = Table },
   { Blocks = Blocks },
 }

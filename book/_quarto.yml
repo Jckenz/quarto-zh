@@ -2,6 +2,8 @@
 # 格式默认值由 _extensions/zh/_extension.yml 提供（随母版同步，不要改它）；
 # 这里只写项目自有配置与项目级覆盖。
 
+language: _extensions/zh/zh-language.yml
+
 project:
   type: book
   output-dir: _output

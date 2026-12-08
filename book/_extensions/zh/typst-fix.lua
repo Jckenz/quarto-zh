@@ -21,4 +21,24 @@ local function Table(tbl)
   return tbl
 end
 
-return { { Table = Table } }
+-- 书籍（crossref.chapters）里每个一级标题另起一页（GB/T 7713.1—2025
+-- 5.3.1）。直接往 .typ 里写顶层 #pagebreak——放在 heading 的 show 规则里
+-- 会被 #outline 目录当成容器内分页而报错；weak 分页符在页首不再分页，
+-- 目录后的第一章不会多出空白页；单篇文章不受影响。
+local function chapter_breaks(doc)
+  local cr = doc.meta["crossref"]
+  local is_book = cr ~= nil
+    and pandoc.utils.stringify(cr["chapters"] or "") == "true"
+  if not is_book then return end
+  local out = pandoc.Blocks({})
+  for _, blk in ipairs(doc.blocks) do
+    if blk.t == "Header" and blk.level == 1 then
+      out:insert(pandoc.RawBlock("typst", "#pagebreak(weak: true)"))
+    end
+    out:insert(blk)
+  end
+  doc.blocks = out
+  return doc
+end
+
+return { { Pandoc = chapter_breaks }, { Table = Table } }
