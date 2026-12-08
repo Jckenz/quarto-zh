@@ -177,9 +177,38 @@
   // 对象自身计数（book 中带章号则显示为 式（2.1））。
   // supplement: none（Quarto 的 [-@eq-x] 抑制前缀写法）→ 只出「（1）」；
   // auto → 默认前缀「式」。其他引用不变。
+  // 章节/小节/附录引用：Quarto 发出 #ref(<sec-x>, supplement: [章节/小节/附录])，
+  // 分别改排为「第 3 章」「第 1.1 节」「附录 A」（与 zh-caption.lua 一致）。
+  // 抑制前缀 [-@sec-x]（supplement: none）→ 只出编号。编号取 heading 计数器，
+  // book 中章号即一级标题编号；附录章按字母。
   show ref: it => {
     let el = it.element
-    if el == none or el.func() != math.equation { return it }
+    if el == none { return it }
+    if el.func() == heading {
+      let hnums = counter(heading).at(el.location())
+      let is-apx = state("appendix-state", none).at(el.location()) != none
+      let supp = it.supplement
+      let num
+      if is-apx {
+        num = numbering("A.1", ..hnums)
+      } else if hnums.len() == 1 {
+        num = numbering("1", ..hnums)
+      } else {
+        num = numbering("1.1", ..hnums)
+      }
+      if supp == none {
+        return link(el.location(), [#num])
+      }
+      let s = [#supp]
+      if s == [章节] {
+        return link(el.location(), [第 #hnums.first() 章])
+      } else if s == [小节] {
+        return link(el.location(), [第 #num 节])
+      } else {
+        return link(el.location(), [#supp #num])
+      }
+    }
+    if el.func() != math.equation { return it }
     // 编号与公式对象显示的一致：书籍模式下带章号（"2.1"/"A.1"）
     let eqn = counter(math.equation).at(el.location())
     let num = if chapter-numbering {

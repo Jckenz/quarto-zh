@@ -33,10 +33,107 @@ local function Inlines(inlines)
   return inlines
 end
 
--- 2) 链接目标 #eq-* 且文本为 Quarto 的「式 N」形式 -> 「式（N）」；
+-- 2) 章节/小节引用（docx/html）：Quarto 的 zh-Hans 前缀渲染为
+--    「章节 3」「小节 1.1」，改为「第 3 章」「第 1.1 节」；
+--    附录引用（「附录 A」）已经是目标形式，不动。
+--    book 的 html 中编号由 Quarto 事后回填进 quarto-unresolved-ref
+--    Span，前缀一并注入（包装会得到「第 章节 3 章」）；需先查
+--    .quarto/xref 索引判定层级，再给 Span 加 ref-noprefix 类抑制前缀，
+--    外侧补「第…章/节」，回填后即得「第 3 章」。
+
+-- 从 .quarto/xref/ 建立 key -> {chapter, appendix} 索引（惰性加载一次）。
+local xref_index
+local function load_xref_index()
+  if xref_index ~= nil then return xref_index end
+  xref_index = {}
+  local bases = { ".quarto/xref" }
+  local ok, cwd = pcall(pandoc.system.get_working_directory)
+  if ok and cwd then table.insert(bases, cwd .. "/.quarto/xref") end
+  for _, base in ipairs(bases) do
+    local okl, files = pcall(pandoc.system.list_directory, base)
+    if okl and files then
+      for _, f in ipairs(files) do
+        if f ~= "INDEX" then
+          local fh = io.open(base .. "/" .. f, "rb")
+          if fh then
+            local data = fh:read("*a")
+            fh:close()
+            local okj, j = pcall(pandoc.json.decode, data)
+            if okj and type(j) == "table" and j.entries then
+              local appendix = j.options
+                and j.options["chapters-appendix"] == true
+              for _, e in ipairs(j.entries) do
+                local depth = 0
+                if e.order and e.order.section then
+                  for _, n in ipairs(e.order.section) do
+                    if n ~= 0 then depth = depth + 1 end
+                  end
+                end
+                xref_index[e.key] = {
+                  chapter = depth <= 1,
+                  appendix = appendix,
+                }
+              end
+            end
+          end
+        end
+      end
+      break
+    end
+  end
+  return xref_index
+end
+
+local function sec_link(link)
+  if IS_TYPST then return nil end
+  if not link.target:match("#sec%-") then return nil end
+  -- book 的 html：链接内容是单个 quarto-unresolved-ref Span（标签文本），
+  -- 或 [Str 前缀][Space][Span 标签]；编号与前缀均由 Quarto 事后回填。
+  if #link.content >= 1 and link.content[#link.content].t == "Span"
+      and link.content[#link.content].classes:includes("quarto-unresolved-ref") then
+    local span = link.content[#link.content]
+    local key = pandoc.utils.stringify({ span })
+    -- 形如 [Str 附录][Space][Span] 时以前缀文字判定
+    local head = #link.content > 1
+      and pandoc.utils.stringify(link.content):gsub("%s+$", ""):gsub(key .. "$", "")
+      or nil
+    local chapter
+    if head and head ~= "" then
+      if head == "附录" then return nil end
+      chapter = head == "章节"
+    else
+      local info = load_xref_index()[key]
+      if info == nil then return nil end
+      if info.appendix then return nil end
+      chapter = info.chapter
+    end
+    span.classes:insert("ref-noprefix")
+    link.content = pandoc.Inlines({
+      pandoc.Str("第 "), span,
+      pandoc.Str(chapter and " 章" or " 节"),
+    })
+    return link
+  end
+  local txt = pandoc.utils.stringify(link.content)
+  local num = txt:match("章节[%s\u{a0}]*([%d%.]+)%s*$")
+  if num then
+    link.content = pandoc.Inlines({ pandoc.Str("第 " .. num .. " 章") })
+    return link
+  end
+  num = txt:match("小节[%s\u{a0}]*([%d%.]+)%s*$")
+  if num then
+    link.content = pandoc.Inlines({ pandoc.Str("第 " .. num .. " 节") })
+    return link
+  end
+  return nil
+end
+
+-- 3) 链接目标 #eq-* 且文本为 Quarto 的「式 N」形式 -> 「式（N）」；
 --    [-@eq-x] 抑制前缀时文本只有编号 -> 只出「（N）」
 local function Link(link)
   if IS_TYPST then return nil end
+  local fixed = sec_link(link)
+  if fixed ~= nil then return fixed end
   -- book 中跨章引用目标是 "ch01.html#eq-x" 这类，统一按含 #eq- 判定
   if not link.target:match("#eq%-") then return nil end
   local txt = pandoc.utils.stringify(link.content)
