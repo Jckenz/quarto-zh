@@ -93,10 +93,13 @@ local function sec_link(link)
       and link.content[#link.content].classes:includes("quarto-unresolved-ref") then
     local span = link.content[#link.content]
     local key = pandoc.utils.stringify({ span })
-    -- 形如 [Str 附录][Space][Span] 时以前缀文字判定
-    local head = #link.content > 1
-      and pandoc.utils.stringify(link.content):gsub("%s+$", ""):gsub(key .. "$", "")
-      or nil
+    -- 形如 [Str 前缀][Space][Span] 时以前缀文字判定
+    local head = nil
+    if #link.content > 1 then
+      local before = {}
+      for i = 1, #link.content - 1 do before[#before + 1] = link.content[i] end
+      head = pandoc.utils.stringify(before):gsub("%s+$", "")
+    end
     local chapter
     if head and head ~= "" then
       if head == "附录" then return nil end
