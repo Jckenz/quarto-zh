@@ -17,8 +17,8 @@ quarto use template Jckenz/quarto-zh/book      # Quarto book 书稿
 固定版本（推荐，避免上游更新带来的变化）：
 
 ```bash
-quarto use template Jckenz/quarto-zh/article@v1.2.1
-quarto use template Jckenz/quarto-zh/book@v1.2.1
+quarto use template Jckenz/quarto-zh/article@v1.2.2
+quarto use template Jckenz/quarto-zh/book@v1.2.2
 ```
 
 备选：在 GitHub 仓库页面 Download ZIP，解压后把 `article/` 或 `book/`
@@ -47,7 +47,9 @@ quarto preview                   # 实时预览
 `quarto render --profile print` 加出 `_output/book-zh.pdf` 与 `.docx` 合并本；
 `--to zh-docx` 只出 Word。章节在 `_quarto.yml` 的 `book.chapters` 登记，
 附录用 `book.appendices:`，图表公式编号自动带章号（图 2.1、式（2.1）），
-附录章用字母（A.1）。
+附录章用字母（A.1）。book 模板根目录的 `zh-language.yml` 与
+`chinese-gb7714-2025-numeric.csl` 是 `_extensions/zh/` 内同名文件的副本；
+升级 `zh` 扩展时，如需新版本请从扩展目录复制替换这两个文件。
 
 ## 覆盖默认值
 
@@ -95,6 +97,9 @@ GB/T 7714 CSL 文件来自 zotero-chinese 样式库（作者 Zeping Lee 等）�
 
 ## 更新记录
 
+- **v1.2.2**：book 模板不再引用 `_extensions/` 内路径——`language:`/`csl:`
+  改指项目根目录的同名副本（由工具从扩展复制），`quarto use template`
+  命令安装（扩展落在 `_extensions/<org>/zh`）后可直接渲染。
 - **v1.2.1**：附录章标题改为「附录 A　标题」（原为英文 Appendix）。
 - **v1.2.0**：扩展 1.2.0。章节引用写作「第 N 章」「第 N.1 节」；book 打印版每章另起页
   （GB/T 7713.1—2025 5.3.1）；附录标签改为「附录」（book 的 `_quarto.yml` 增加
